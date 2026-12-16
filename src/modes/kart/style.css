@@ -1,0 +1,676 @@
+#kart {
+  --sun: #ffdb32;
+  --turbo: #38f9fc;
+  --panel: linear-gradient(110deg, #0b172ff2, #112443c9);
+  --pad: clamp(18px, 3vw, 48px);
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  color: white;
+  touch-action: none;
+  isolation: isolate;
+  background: linear-gradient(180deg, #03142731, transparent 21%, transparent 72%, #04102966);
+}
+#kart:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(92deg, #050e20f5 0%, #071229da 23%, #05122765 43%, transparent 65%),
+    linear-gradient(0deg, #06143088, transparent 30%);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+#kart:is([data-phase='ready'], [data-phase='pause'], [data-phase='finish']):before {
+  opacity: 1;
+}
+#kart[data-phase='pause']:before {
+  background: linear-gradient(100deg, #071025fc, #091532bb 43%, #07152e47);
+  backdrop-filter: blur(4px);
+}
+#kart button {
+  color: white;
+  border-radius: 9px;
+  touch-action: none;
+}
+#kart button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 3px;
+}
+#kart button:hover {
+  filter: brightness(1.12);
+}
+#kart .kr-back,
+.kr-tools {
+  position: absolute;
+  top: var(--pad);
+  z-index: 3;
+  display: flex;
+  gap: 10px;
+}
+#kart .kr-back {
+  left: var(--pad);
+  padding: 0 15px;
+  letter-spacing: 0.04em;
+}
+.kr-tools {
+  right: var(--pad);
+}
+#kart .kr-back,
+#kart .kr-tools button,
+#kart .kr-aux {
+  background: #0a183bba;
+  backdrop-filter: blur(14px);
+  height: 44px;
+  border: 1px solid #e3efff4a;
+}
+#kart .kr-tools button {
+  width: 44px;
+}
+#kart .kr-back:hover,
+#kart .kr-aux:hover,
+#kart .kr-tools button:hover {
+  background: #1b3456;
+}
+.kr-panel {
+  position: absolute;
+  left: 7%;
+  top: 51%;
+  transform: translateY(-50%);
+  width: clamp(305px, 32vw, 460px);
+  max-height: calc(100% - 110px);
+  overflow: auto;
+  scrollbar-width: none;
+  padding: 8px;
+}
+.kr-kicker {
+  color: var(--sun);
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font:
+    19px Display,
+    sans-serif;
+  letter-spacing: 0.16em;
+}
+.kr-kicker i {
+  width: 30px;
+  height: 15px;
+  transform: skew(-20deg);
+  background: repeating-linear-gradient(to right, var(--sun) 0 6px, transparent 6px 10px);
+}
+.kr-panel h1 {
+  font-size: clamp(52px, 5.95vw, 84px);
+  font-weight: 950;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  transform: skewX(-8deg);
+  margin: 12px 0;
+  text-shadow: 0 4px 18px #081b35;
+  -webkit-text-stroke: 0.025em;
+  white-space: nowrap;
+}
+.kr-sub {
+  font-size: clamp(14px, 1.25vw, 19px);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.kr-preview {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: clamp(16px, 3vh, 35px) 0;
+  padding: 8px 0;
+  border-block: 1px solid #e7f5ff38;
+}
+.kr-preview canvas {
+  width: 40%;
+  max-height: 110px;
+  object-fit: contain;
+  aspect-ratio: 380/266;
+}
+.kr-preview div {
+  display: grid;
+  gap: 2px;
+}
+.kr-preview b {
+  font-size: 17px;
+}
+.kr-preview span {
+  color: #ccd9ea;
+  font-size: 12px;
+  margin-top: 6px;
+}
+.kr-preview strong,
+.kr-result strong,
+.kr-lap div {
+  font:
+    20px Display,
+    monospace;
+  letter-spacing: 0.09em;
+  font-variant-numeric: tabular-nums;
+}
+.kr-selector {
+  display: flex;
+  gap: clamp(9px, 1.2vw, 22px);
+  margin: 8px 0 23px;
+}
+#kart [data-color] {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--paint);
+  border: 3px solid #09152a;
+  box-shadow: inset 0 -5px #00234730;
+  position: relative;
+}
+#kart [data-color][aria-pressed='true'] {
+  outline: 2px solid white;
+  outline-offset: 1px;
+}
+#kart [data-color][aria-pressed='true']:after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 6px;
+  border: solid white;
+  border-width: 0 0 3px 3px;
+  top: 8px;
+  left: 7px;
+  transform: rotate(-45deg);
+  filter: drop-shadow(0 1px 2px #00112c99);
+}
+#kart .kr-main {
+  width: 100%;
+  height: clamp(55px, 8vh, 73px);
+  background: linear-gradient(112deg, #ffe970, #ffca1c);
+  color: #0a142c;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  box-shadow: 0 6px 35px #ffc22626;
+  position: relative;
+}
+.kr-main .icon {
+  position: absolute;
+  right: 17px;
+  width: 28px;
+  height: 28px;
+  stroke-width: 3px;
+}
+.kr-guide,
+.kr-mobile {
+  font-size: clamp(12px, 1vw, 15px);
+  color: #e9f2ff;
+  text-align: center;
+  margin-top: 16px;
+}
+.kr-mobile,
+.kr-touch {
+  display: none;
+}
+.kr-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+.kr-aux {
+  flex: 1;
+}
+.kr-panel p {
+  line-height: 1.9;
+  margin: 25px 0;
+  color: #edf6ff;
+}
+.kr-result {
+  margin: 20px 0;
+}
+.kr-result b {
+  font:
+    italic 58px Display,
+    sans-serif;
+  color: var(--sun);
+  letter-spacing: 0.04em;
+}
+.kr-result div {
+  padding: 7px 0;
+  border-bottom: 1px solid #eff5ff36;
+  display: flex;
+  justify-content: space-between;
+}
+.kr-timing {
+  position: absolute;
+  top: var(--pad);
+  left: var(--pad);
+  display: flex;
+  align-items: stretch;
+  filter: drop-shadow(0 5px 10px #06183136);
+}
+.kr-place,
+.kr-lap {
+  background: var(--panel);
+  padding: 8px 18px;
+}
+.kr-place {
+  background: var(--sun);
+  color: #101d31;
+  font:
+    italic 28px Display,
+    sans-serif;
+  border-radius: 10px 0 0 10px;
+  line-height: 1;
+}
+.kr-place b {
+  font-size: 58px;
+  margin-right: 6px;
+}
+.kr-lap {
+  display: grid;
+  align-content: center;
+  gap: 3px;
+  border-radius: 0 10px 10px 0;
+}
+.kr-lap b {
+  color: #fff;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+}
+.kr-lap div {
+  color: var(--turbo);
+  font-size: 23px;
+  min-width: 5.42em;
+}
+.kr-route,
+.kr-dial {
+  position: absolute;
+  bottom: calc(var(--pad) + 7px);
+  background: var(--panel);
+  border: 1px solid #ffffff40;
+  border-radius: 16px;
+  box-shadow: 0 5px 18px #08173536;
+}
+.kr-route {
+  left: var(--pad);
+  text-align: center;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 0.13em;
+  padding: 10px 14px 13px;
+}
+.kr-route canvas {
+  display: block;
+  width: clamp(120px, 14vw, 195px);
+}
+.kr-dial {
+  right: var(--pad);
+  padding: 12px 20px;
+  min-width: 174px;
+}
+.kr-dial div {
+  font:
+    italic 19px Display,
+    sans-serif;
+  letter-spacing: 0.06em;
+  color: #bdcfe2;
+  line-height: 1;
+}
+.kr-dial b {
+  font-size: 64px;
+  color: white;
+  display: inline-block;
+  min-width: 1.35em;
+}
+.kr-dial i {
+  display: block;
+  height: 9px;
+  border-radius: 2px;
+  background: #f1f6ff33;
+  overflow: hidden;
+  margin: 8px 0 5px;
+}
+.kr-dial i span {
+  display: block;
+  background: var(--turbo);
+  height: 100%;
+}
+.kr-dial small {
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 0.1em;
+}
+.kr-full .kr-dial i span {
+  background: var(--sun);
+}
+.kr-full .kr-dial small {
+  color: var(--sun);
+}
+.kr-boost .kr-dial b {
+  color: var(--turbo);
+}
+.kr-boost .kr-hud:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 80px #09eaff54;
+  pointer-events: none;
+  z-index: -1;
+}
+.kr-light,
+.kr-call,
+.kr-help {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+}
+.kr-light {
+  top: 20%;
+  font:
+    italic 900 clamp(75px, 14vh, 160px) Display,
+    sans-serif;
+  color: var(--sun);
+  -webkit-text-stroke: 3px #122039;
+  text-shadow:
+    0 7px 0 #14233e,
+    0 6px 22px #030c1f6b;
+}
+.kr-call {
+  top: 15%;
+  color: white;
+  font-weight: 900;
+  font-size: 19px;
+  letter-spacing: 0.12em;
+  padding: 9px 22px;
+  border-radius: 8px;
+  background: #091939d9;
+  border-left: 4px solid var(--turbo);
+}
+.kr-help {
+  bottom: 22px;
+  white-space: nowrap;
+  font-size: 12px;
+  padding: 8px 15px;
+  background: #102040bf;
+  border-radius: 18px;
+}
+.kr-credit {
+  position: absolute;
+  bottom: 6px;
+  left: 12px;
+  color: #fff;
+  text-shadow:
+    0 1px 4px #071024,
+    0 0 3px #071024;
+  font-size: 10px;
+}
+@media (pointer: coarse), (max-width: 760px) {
+  .kr-help {
+    display: none;
+  }
+  .kr-touch {
+    display: flex;
+    justify-content: space-between;
+    position: absolute;
+    left: var(--pad);
+    right: var(--pad);
+    bottom: max(25px, env(safe-area-inset-bottom));
+  }
+  .kr-touch > div {
+    display: flex;
+    gap: 8px;
+    align-items: flex-end;
+  }
+  #kart .kr-touch button {
+    background: #102140c9;
+    border: 2px solid #e5f3ff99;
+    width: clamp(48px, 7vw, 74px);
+    height: clamp(54px, 7vw, 74px);
+    border-radius: 50%;
+    font-size: 14px;
+    font-weight: 850;
+    box-shadow: 0 2px 7px #04112d33;
+  }
+  #kart [data-drive='left'] svg {
+    transform: rotate(180deg);
+  }
+  .kr-touch .icon {
+    width: 26px;
+    height: 26px;
+  }
+  #kart .kr-touch [data-drive='drift'] {
+    background: #ffda2b;
+    color: #102142;
+    border-color: #fff8d9;
+  }
+  #kart .kr-touch [data-action='boost'] {
+    background: #10395c;
+    color: var(--turbo);
+  }
+  #kart.kr-full .kr-touch [data-action='boost'] {
+    background: var(--turbo);
+    color: #0a1b36;
+  }
+  #kart .kr-touch button.held {
+    background: white;
+    color: #102140;
+    transform: scale(0.93);
+  }
+  .kr-route,
+  .kr-dial {
+    bottom: 114px;
+  }
+  .kr-dial {
+    padding: 8px 13px;
+    min-width: 126px;
+  }
+  .kr-route {
+    padding: 5px;
+    font-size: 10px;
+  }
+  .kr-route canvas {
+    width: 104px;
+  }
+  .kr-dial b {
+    font-size: 42px;
+  }
+  .kr-dial div {
+    font-size: 14px;
+  }
+}
+@media (pointer: coarse) {
+  .kr-guide {
+    display: none;
+  }
+  .kr-mobile {
+    display: block;
+  }
+}
+@media (max-width: 930px), (max-height: 620px) {
+  #kart {
+    --pad: 14px;
+  }
+  .kr-panel {
+    left: 4%;
+    width: min(320px, 43vw);
+    top: 55%;
+    max-height: calc(100% - 66px);
+  }
+  .kr-panel h1 {
+    font-size: 44px;
+    margin: 5px 0;
+  }
+  .kr-preview {
+    margin: 12px 0;
+  }
+  .kr-preview canvas {
+    max-height: 78px;
+  }
+  .kr-selector {
+    margin: 10px 0 15px;
+  }
+  .kr-sub {
+    font-size: 14px;
+  }
+  .kr-timing .kr-place,
+  .kr-lap {
+    padding: 6px 11px;
+  }
+  .kr-place b {
+    font-size: 40px;
+  }
+  .kr-lap b {
+    font-size: 12px;
+  }
+  .kr-lap div,
+  .kr-place {
+    font-size: 18px;
+  }
+  .kr-call {
+    top: 21%;
+    font-size: 15px;
+  }
+  .kr-help {
+    font-size: 11px;
+  }
+  .kr-route canvas {
+    width: 97px;
+  }
+  .kr-result b {
+    font-size: 38px;
+  }
+  .kr-result {
+    margin: 10px 0;
+  }
+}
+@media (max-aspect-ratio: 92/100) {
+  #kart:before {
+    background: linear-gradient(0deg, #051029fa 0%, #04132bdc 33%, #09163522 56%, transparent 75%);
+  }
+  .kr-panel {
+    width: min(93%, 425px);
+    left: 50%;
+    top: auto;
+    bottom: 4%;
+    transform: translateX(-50%);
+    text-align: center;
+    max-height: 53%;
+  }
+  .kr-panel h1 {
+    font-size: clamp(38px, 10vw, 56px);
+  }
+  .kr-kicker,
+  .kr-selector {
+    justify-content: center;
+  }
+  .kr-kicker {
+    font-size: 16px;
+  }
+  .kr-preview {
+    padding: 4px 0;
+    justify-content: center;
+    gap: 18px;
+    margin: 9px 0;
+  }
+  .kr-preview canvas {
+    width: 88px;
+  }
+  .kr-preview div {
+    gap: 0;
+    text-align: left;
+  }
+  .kr-preview b,
+  .kr-preview strong {
+    font-size: 14px;
+  }
+  .kr-preview span {
+    margin-top: 2px;
+    font-size: 10px;
+  }
+  .kr-selector {
+    gap: 14px;
+  }
+  .kr-mobile,
+  .kr-guide {
+    margin-top: 11px;
+  }
+  .kr-light {
+    top: 29%;
+  }
+  .kr-route,
+  .kr-dial {
+    bottom: 100px;
+  }
+  .kr-dial i {
+    margin: 4px 0;
+  }
+  .kr-touch > div {
+    gap: 5px;
+  }
+  .kr-panel p {
+    margin: 15px 0;
+  }
+  #kart[data-phase='pause'] .kr-panel {
+    bottom: 50%;
+    transform: translate(-50%, 50%);
+    max-height: 85%;
+  }
+}
+@media (max-height: 490px), (max-height: 715px) and (orientation: portrait) {
+  .kr-preview,
+  .kr-kicker,
+  .kr-guide,
+  .kr-mobile {
+    display: none;
+  }
+  .kr-panel h1 {
+    font-size: 34px;
+  }
+  .kr-sub {
+    font-size: 13px;
+  }
+  #kart .kr-main {
+    height: 43px;
+    font-size: 18px;
+  }
+  #kart .kr-aux,
+  #kart .kr-back,
+  #kart .kr-tools button {
+    height: 36px;
+    font-size: 13px;
+  }
+  .kr-route,
+  .kr-dial {
+    bottom: 88px;
+  }
+  .kr-route span {
+    display: none;
+  }
+  .kr-route canvas {
+    width: 74px;
+  }
+  .kr-dial {
+    padding: 6px 9px;
+    min-width: 94px;
+  }
+  .kr-dial b {
+    font-size: 30px;
+  }
+  .kr-dial small {
+    font-size: 10px;
+  }
+  .kr-panel p {
+    margin: 8px 0;
+    font-size: 12px;
+  }
+  .kr-result div {
+    padding: 3px 0;
+  }
+  .kr-result strong {
+    font-size: 15px;
+  }
+  .kr-actions {
+    margin-top: 6px;
+  }
+}

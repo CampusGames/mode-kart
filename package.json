@@ -1,0 +1,21 @@
+{
+  "name": "campus-mode-kart",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "campusGames": {
+    "kind": "mode",
+    "id": "kart",
+    "apiVersion": 1
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node creator.mjs dev",
+    "build": "node creator.mjs build",
+    "test": "node creator.mjs test",
+    "test:browser": "node tests/play.mjs"
+  },
+  "license": "MIT"
+}
